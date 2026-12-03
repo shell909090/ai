@@ -8,6 +8,9 @@ on:
     paths:
       - "little-agent/**"
 
+permissions:
+  contents: read
+
 jobs:
   python:
     name: Python tests

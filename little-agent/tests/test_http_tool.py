@@ -96,7 +96,7 @@ async def test_http_post_with_body(mock_session: MagicMock) -> None:
     called_method = args[0] if args else kwargs.get("method", "")
     called_url = args[1] if len(args) > 1 else kwargs.get("url", "")
     assert called_method.upper() == "POST"
-    assert "example.com" in called_url
+    assert called_url == "http://example.com/api"
     # body passed as data keyword
     assert kwargs.get("data") == "data"
 
