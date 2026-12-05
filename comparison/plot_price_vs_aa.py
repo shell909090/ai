@@ -26,7 +26,7 @@ data = {
     "DeepSeek V4.1 Flash 1017": (0.405, 32.4),
     "MiniMax M3.1 Flash": (0.51, 29.1),
     "Qwen3.8-Flash-Next": (0.517, 28.5),
-    "Qwen3.8-27B": (2.8, 20.1),
+    "Qwen4-35B-A3B": (0.276, 24.7),
     "Nanbeige4.3-33B": (None, 20.4),
 }
 
