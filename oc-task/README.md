@@ -53,7 +53,7 @@ All fields are optional, but a model and service password must be supplied somew
 
 CLI settings override environment settings, which override configuration. The API endpoint defaults to `http://127.0.0.1:4096`; the Web URL defaults to that endpoint with a trailing slash. `--name` changes the generated task-title prefix. Use `--help` for all options.
 
-Authentication uses HTTP Basic authentication. `OPENCODE_SERVER_PASSWORD` takes precedence over credential files; `OPENCODE_SERVER_USERNAME` defaults to `opencode`. Otherwise the client loads the selected environment file, falling back to `$XDG_CONFIG_HOME/opencode/web.env.gpg`, then `web.env`. These are trusted Bash files and are sourced as code: use only files you control. Credential-file loading requires Bash; `.gpg` files additionally require GnuPG and unattended decryption. Passwords are not passed as command-line arguments. Use HTTPS when accessing a service across an untrusted network.
+Authentication uses HTTP Basic authentication. `OPENCODE_SERVER_PASSWORD` takes precedence over credential files; `OPENCODE_SERVER_USERNAME` defaults to `opencode`. Otherwise the client loads the selected environment file, falling back to `$XDG_CONFIG_HOME/opencode/web.env.age`, then `web.env.gpg`, then `web.env`. These are trusted Bash files and are sourced as code: use only files you control. Credential-file loading requires Bash. Files ending in `.age` use age with the identity `~/.config/age/agent.key`. Other suffixes are sourced directly except for `.gpg`; `.gpg` files additionally require GnuPG and unattended decryption. Passwords are not passed as command-line arguments. Use HTTPS when accessing a service across an untrusted network.
 
 ## Programmatic output
 

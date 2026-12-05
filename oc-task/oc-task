@@ -52,21 +52,25 @@ def credentials(env_file=None):
     if env_file:
         env_file = Path(env_file).expanduser()
     else:
-        env_file = config_root() / "opencode/web.env.gpg"
-        if not env_file.is_file():
-            env_file = config_root() / "opencode/web.env"
+        directory = config_root() / "opencode"
+        for name in ("web.env.age", "web.env.gpg", "web.env"):
+            env_file = directory / name
+            if env_file.is_file():
+                break
     if not env_file.is_file():
         raise TaskError("Set OPENCODE_SERVER_PASSWORD or provide an OpenCode environment file")
     # Load trusted shell environment files through a private pipe, never argv.
     script = r'''
 set -e
-set -a
-if [[ "$1" == *.gpg ]]; then
-    decrypted_env=$(gpg --batch --quiet --decrypt "$1" 2>/dev/null) || exit 1
+case "$1" in
+    *.age) decrypted_env=$(age -d -i "$HOME/.config/age/agent.key" "$1" 2>/dev/null) || exit 1 ;;
+    *.gpg) decrypted_env=$(gpg --batch --quiet --decrypt "$1" 2>/dev/null) || exit 1 ;;
+    *) set -a; source "$1" >/dev/null ;;
+esac
+if [[ "$1" == *.age || "$1" == *.gpg ]]; then
+    set -a
     source /dev/stdin <<< "$decrypted_env" >/dev/null
     unset decrypted_env
-else
-    source "$1" >/dev/null
 fi
 set +a
 exec "$2" -c 'import json,os; print(json.dumps([os.getenv("OPENCODE_SERVER_USERNAME", "opencode"),os.getenv("OPENCODE_SERVER_PASSWORD", "")]))'

@@ -28,7 +28,7 @@ printf '%s\n' '任务内容' | oc-task --format json --timeout 300 --stdin
 
 配置默认读取 `~/.config/oc-task/config.json`，支持 XDG_CONFIG_HOME 或 OC_TASK_CONFIG。CLI 优先于 OC_TASK_* 环境变量，环境优先于配置；模型另支持 MODEL。字段与环境变量映射见 README。
 
-密码优先读取 OPENCODE_SERVER_PASSWORD，否则在脚本内部加载指定 env 文件，或默认 OpenCode 配置目录的 web.env.gpg，再回退 web.env。它们按受信任 Bash 代码执行，GPG 文件需要 Bash、GnuPG 及可无人值守解密的环境。不要把部署凭证加入项目，不要手工解密并输出凭证。
+密码优先读取 OPENCODE_SERVER_PASSWORD，否则在脚本内部加载指定 env 文件，或默认 OpenCode 配置目录的 web.env.age、web.env.gpg、web.env（按此顺序选择第一个存在的文件）。它们按受信任 Bash 代码执行，age 文件使用 `~/.config/age/agent.key` 解密，GPG 文件需要 Bash、GnuPG 及可无人值守解密的环境。不要把部署凭证加入项目，不要手工解密并输出凭证。
 
 ## systemd 用户定时任务
 
