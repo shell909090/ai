@@ -18,6 +18,6 @@
     "vitest": "^5.1.0"
   },
   "overrides": {
-    "minimatch@10": "11.0.4"
+    "minimatch@10": "11.0.10"
   }
 }

@@ -55,7 +55,7 @@ OpenCode 1 会自动发现全局配置目录下 `plugins/*.ts`，无需把插件
 
 ## OpenCode 2 插件
 
-已针对 OpenCode 2.1.3 的插件类型和运行时实现。安装 `plugins/logbook-v2/` 子目录后由服务自动发现；`@opencode/plugin` 使用 OpenCode 提供的运行时模块，无需在服务目录额外 npm install。基础逻辑测试使用 Node.js 内置 test runner。
+插件入口直接导出包含 `id` 和 `setup` 的对象，仅使用内置模块。安装 `plugins/logbook-v2/` 子目录后由服务自动发现。基础逻辑测试使用 Node.js 内置 test runner。
 
 仅处理 compact 与 archive，不把删除、关闭窗口或每轮 idle 视为会话结束。v2.1.3 Web 的归档按钮仍被上游禁用；这里不修改前端。可保留会话，待前端恢复后使用，或在需要时通过 API/工具显式批量归档，再确认日志落盘。
 
