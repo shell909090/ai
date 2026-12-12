@@ -10,7 +10,7 @@ plt.rcParams["axes.unicode_minus"] = False
 # 模型: (综合价格 $/M tokens, AA Intelligence Index v5.0.2 分数)
 # 价格口径：64K/256K prompt 各 50%，缓存保留 30 分钟（见 README）。
 data = {
-    "GPT-6.2 Astra": (30, 62.2),
+    "GPT-6.3 Astra": (30, 64.0),
     "GPT-6.2 Sol": (7.5, 57.3),
     "Claude Fable 5.2": (32, 64.8),
     "Claude Opus 5.5": (18, 59.1),
@@ -24,7 +24,6 @@ data = {
     "MiMo v2.6 Pro": (0.594, 29.9),
     "GLM-5.3-Flash": (0.8, 27.7),
     "DeepSeek V4.1 Flash 1017": (0.405, 32.4),
-    "MiniMax M3.1 Flash": (0.51, 29.1),
     "Qwen3.8-Flash-Next": (0.517, 28.5),
     "Qwen4-35B-A3B": (0.276, 24.7),
     "Nanbeige4.3-33B": (None, 20.4),
@@ -75,7 +74,6 @@ mask = np.ones(len(models), dtype=bool)
 mask[pareto] = False
 # 为密集的散点预留独立引线，使用较小的点区分最靠近的两个模型。
 label_positions = {
-    "MiniMax M3.1 Flash": ((-14, 2), "right"),
     "Qwen3.8-Flash-Next": ((0, -27), "center"),
 }
 marker_sizes = np.array([20 if m in label_positions else 55 for m in models])
