@@ -23,7 +23,7 @@ data = {
     "Kimi K3.1 Pro": (11, 46.6),
     "MiMo v2.6 Pro": (0.594, 29.9),
     "GLM-5.3-Flash": (0.8, 27.7),
-    "DeepSeek V4.1 Flash 1017": (0.405, 32.4),
+    "DeepSeek V4.1 Flash 1214": (0.405, 40.6),
     "Qwen3.8-Flash-Next": (0.517, 28.5),
     "Qwen4-35B-A3B": (0.276, 24.7),
     "Nanbeige4.3-33B": (None, 20.4),

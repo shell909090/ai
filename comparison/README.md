@@ -6,7 +6,7 @@
 2. 开源最强大模型。两个：Kimi K3.1 Pro和MiniMax M4。
 3. 个人低成本独立部署。Qwen4-35B-A3B和Nanbeige4.3-33B。
 4. 公司可离线部署。两个：GLM-5.3-Flash和Qwen3.8-Flash-Next。
-5. 可执行任务廉价模型。两个：DeepSeek V4.1 Flash 1017和MiMo v2.6 Pro。
+5. 可执行任务廉价模型。两个：DeepSeek V4.1 Flash 1214和MiMo v2.6 Pro。
 
 其中：
 
@@ -30,7 +30,7 @@
 | [MiMo v2.6 Pro](https://mimo.mi.com/docs/zh-CN/news/latest/v2-6) | 2026-09-21 | 开 | 1.02T | 42B | V/A | 1M | [权重](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL) · [GGUF](https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF) |
 | [GLM-5.4](https://z.ai/blog/glm-5.4) | 2026-11-23 | 开 | 约 750B | -- | V | 1M | 计划开放，尚未上传 |
 | [GLM-5.3-Flash](https://z.ai/blog/glm-5.3-flash) | 2026-08-26 | 开 | 320B | 18B | V | 1M | [权重](https://huggingface.co/zai-org/GLM-5.3-Flash) · [GGUF](https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF) |
-| [DeepSeek V4.1 Flash 1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | 2026-10-17 | 开 | 552B/763B | 8B/16B | V | 1M | [权重](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) · [GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF) |
+| [DeepSeek V4.1 Flash 1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 2026-12-14 | 开 | 552B/763B | 8B/16B | V | 1M | [权重](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) · [GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) |
 | [MiniMax M4](https://www.minimax.io/blog/m4) | 2026-12-03 | 开 | 2.74T | 66B | V | 1M | 计划开放，尚未上传 |
 | [Qwen3.8-Flash-Next](https://qwen.ai/blog?id=qwen3.8-flash-next) | 2026-08-26 | 开 | 180B | 6B | V | 262k | [权重](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) |
 | [Qwen4-35B-A3B](https://qwen.ai/blog?id=qwen4-35b-a3b) | 2026-12-04 | 开 | 35B/约 57B | 约 3B | V | 1M | [权重](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF) |
@@ -38,7 +38,7 @@
 
 - 多模态列仅记录非文本输入：`V` 表示视觉（图像或视频），`A` 表示音频，`--` 表示仅支持文本输入。
 - 我们目前无法百分百确认 Qwen3.8-Flash 的底层就是 Qwen3.8-Flash-Next，但是目前有很强证据证明二者是一回事。因此表格内采用 Qwen3.8-Flash-Next 的名字和固有参数、Qwen3.8-Flash 的价格，以及 Qwen3.8-Flash-Next 的 Benchmark 分数，并将其列为开源模型。
-- DeepSeek V4.1 Flash 1017 的 552B 为 backbone 参数量，激活参数为 prefill 8B / decode 16B（因果编码器-解码器架构）；另含 196B Engram 条件记忆与视觉编码器，权重合计 763B。
+- DeepSeek V4.1 Flash 1214 的 552B 为 backbone 参数量，激活参数为 prefill 8B / decode 16B（因果编码器-解码器架构）；另含 196B Engram 条件记忆与视觉编码器，权重合计 763B。
 - Qwen4-35B-A3B 的语言模型含 35B 主体参数、20B n-gram 嵌入和 2B MTP，合计约 57B。ggml-org 的 `Q4_K_M` 权重约 33 GB，另需预留推理内存。
 
 # API 价格
@@ -57,7 +57,7 @@
 | MiMo v2.6 Pro | \$0.435 | \$0.87 | \$0.0036 | -- | \$0.594 |
 | GLM-5.4 | \$1.40 | \$4.40 | \$0.26 | -- | \$7.04 |
 | GLM-5.3-Flash | \$0.15 | \$0.5 | \$0.03 | -- | \$0.8 |
-| DeepSeek V4.1 Flash 1017 | \$0.30 / \$0.15 | \$1.20 / \$0.60 | \$0.006 / \$0.003 | -- | \$0.405 |
+| DeepSeek V4.1 Flash 1214 | \$0.30 / \$0.15 | \$1.20 / \$0.60 | \$0.006 / \$0.003 | -- | \$0.405 |
 | MiniMax M4 | \$0.80 | \$3.10 | \$0.05 | -- | \$2.11 |
 | Qwen3.8-Flash-Next | \$0.15 | \$0.47 | \$0.016 | -- | \$0.517 |
 | Qwen4-35B-A3B | \$0.06 | \$0.36 | \$0.003 | \$0.12 | \$0.276 |
@@ -85,22 +85,22 @@
 
 | 模型 | FrontierCode 2 | Terminal-Bench 4.1 | AutomationBench | HLE-Diamond | CritPt v2 Hard | AA指数 v5.0.2 | 性价比 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 48.4% | 66.2% | 76.2% | 73.9% | 72.0% | 64.0 | **86.0%** |
-| [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 44.4% | 60.1% | 71.3% | 64.0% | 62.5% | 57.3 | 93.2% |
-| [Claude Fable 5.2 (with fallback)](https://artificialanalysis.ai/models/claude-fable-5-2) | 48.8% | 61.6% | 76.4% | 80.2% | 76.5% | 64.8 | **86.3%** |
-| [Claude Opus 5.5 (with fallback)](https://artificialanalysis.ai/models/claude-opus-5-5) | 46.9% | 59.1% | 69.5% | 67.9% | 68.0% | 59.1 | 84.8% |
-| [Claude Haiku 5.5](https://artificialanalysis.ai/models/claude-haiku-5-5) | 34.9% | 33.3% | 35.4% | 29.6% | 43.5% | 36.5 | **77.1%** |
-| [Gemini 4 Neon](https://artificialanalysis.ai/models/gemini-4-neon) | 44.4% | 65.2% | 79.3% | 71.3% | 60.5% | 61.5 | **100.0%** |
-| [Gemini 4 Hydrogen](https://artificialanalysis.ai/models/gemini-4-hydrogen) | 39.0% | 55.1% | 76.1% | 58.8% | 66.0% | 54.1 | **98.3%** |
-| [Grok 4.7](https://artificialanalysis.ai/models/grok-4-7) | 28.9% | 24.2% | 65.6% | 23.2% | 33.5% | 35.4 | 50.5% |
-| [Kimi K3.1 Pro](https://artificialanalysis.ai/models/kimi-k3-1-pro) | 25.5% | 68.2% | 73.3% | 37.3% | 49.5% | 46.6 | 71.6% |
-| [MiMo v2.6 Pro](https://artificialanalysis.ai/models/mimo-v2-6-pro) | 24.0% | 35.4% | 58.6% | 15.2% | 34.0% | 29.9 | 79.1% |
-| [GLM-5.4](https://artificialanalysis.ai/models/glm-5-4) | 28.2% | 46.5% | 69.4% | 36.9% | 52.0% | 41.7 | 68.5% |
-| [GLM-5.3-Flash](https://artificialanalysis.ai/models/glm-5-3-flash) | 17.2% | 32.8% | 60.4% | 18.2% | 24.5% | 27.7 | 68.3% |
-| [DeepSeek V4.1 Flash 1017](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017) | 28.2% | 32.3% | 66.6% | 25.3% | 25.0% | 32.4 | **94.7%** |
-| [MiniMax M4](https://artificialanalysis.ai/models/minimax-m4) | 32.9% | 56.1% | 70.6% | 43.7% | 49.0% | 46.7 | **94.1%** |
-| [Qwen3.8-Flash-Next](https://artificialanalysis.ai/models/qwen3-8-flash-next) | 27.1% | 24.2% | 55.9% | 16.3% | 24.5% | 28.5 | 78.1% |
-| [Qwen4-35B-A3B](https://artificialanalysis.ai/models/qwen4-35b-a3b) | 16.1% | 21.2% | 57.9% | 11.1% | 13.5% | 24.7 | **80.6%** |
+| [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 48.4% | 66.2% | 76.2% | 73.9% | 72.0% | 64.0 | **82.7%** |
+| [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 44.4% | 60.1% | 71.3% | 64.0% | 62.5% | 57.3 | 87.5% |
+| [Claude Fable 5.2 (with fallback)](https://artificialanalysis.ai/models/claude-fable-5-2) | 48.8% | 61.6% | 76.4% | 80.2% | 76.5% | 64.8 | **83.2%** |
+| [Claude Opus 5.5 (with fallback)](https://artificialanalysis.ai/models/claude-opus-5-5) | 46.9% | 59.1% | 69.5% | 67.9% | 68.0% | 59.1 | 81.0% |
+| [Claude Haiku 5.5](https://artificialanalysis.ai/models/claude-haiku-5-5) | 34.9% | 33.3% | 35.4% | 29.6% | 43.5% | 36.5 | 69.4% |
+| [Gemini 4 Neon](https://artificialanalysis.ai/models/gemini-4-neon) | 44.4% | 65.2% | 79.3% | 71.3% | 60.5% | 61.5 | **93.9%** |
+| [Gemini 4 Hydrogen](https://artificialanalysis.ai/models/gemini-4-hydrogen) | 39.0% | 55.1% | 76.1% | 58.8% | 66.0% | 54.1 | **90.8%** |
+| [Grok 4.7](https://artificialanalysis.ai/models/grok-4-7) | 28.9% | 24.2% | 65.6% | 23.2% | 33.5% | 35.4 | 48.2% |
+| [Kimi K3.1 Pro](https://artificialanalysis.ai/models/kimi-k3-1-pro) | 25.5% | 68.2% | 73.3% | 37.3% | 49.5% | 46.6 | 67.7% |
+| [MiMo v2.6 Pro](https://artificialanalysis.ai/models/mimo-v2-6-pro) | 24.0% | 35.4% | 58.6% | 15.2% | 34.0% | 29.9 | 68.2% |
+| [GLM-5.4](https://artificialanalysis.ai/models/glm-5-4) | 28.2% | 46.5% | 69.4% | 36.9% | 52.0% | 41.7 | 64.2% |
+| [GLM-5.3-Flash](https://artificialanalysis.ai/models/glm-5-3-flash) | 17.2% | 32.8% | 60.4% | 18.2% | 24.5% | 27.7 | 59.7% |
+| [DeepSeek V4.1 Flash 1214](https://artificialanalysis.ai/models/deepseek-v4-1-flash) | 28.4% | 53.0% | 73.4% | 33.1% | 42.0% | 40.6 | **100.0%** |
+| [MiniMax M4](https://artificialanalysis.ai/models/minimax-m4) | 32.9% | 56.1% | 70.6% | 43.7% | 49.0% | 46.7 | **85.4%** |
+| [Qwen3.8-Flash-Next](https://artificialanalysis.ai/models/qwen3-8-flash-next) | 27.1% | 24.2% | 55.9% | 16.3% | 24.5% | 28.5 | 66.8% |
+| [Qwen4-35B-A3B](https://artificialanalysis.ai/models/qwen4-35b-a3b) | 16.1% | 21.2% | 57.9% | 11.1% | 13.5% | 24.7 | **66.2%** |
 | [Nanbeige4.3-33B](https://artificialanalysis.ai/models/nanbeige4-3-33b) | 10.7% | 29.3% | 53.1% | 6.9% | 15.5% | 20.4 | -- |
 
 
@@ -112,7 +112,7 @@
 
 - 性价比使用上文 API 价格区块的综合价格与本区块的 AA 指数计算。
 - 性价比从当前表中选出“相同或更低综合价格下不存在更高 AA 指数模型”的全部 Pareto 前沿模型，拟合得到性价比预测线。然后计算每个模型的 AA 指数相对预测指数的百分比，再对总体归一化。归一化采用所有模型性价比乘以当前模型集合中最高原始性价比的倒数，使最高分恰为 100%，其余分数均落在 0–100% 区间。性价比是当前模型集合内的相对比较，模型或价格变化后需要重新筛选 Pareto 前沿并整体重算。
-- 当前拟合得到的性价比预测线为 `预期 AA 指数 = 38.3607 + 8.4035 × ln(综合价格)`（R² = 0.924）。归一化为 `实际 AA 指数 / 预期 AA 指数 × 89.9070%`。
+- 当前拟合得到的性价比预测线为 `预期 AA 指数 = 41.6952 + 7.3676 × ln(综合价格)`（R² = 0.898）。归一化为 `实际 AA 指数 / 预期 AA 指数 × 86.2952%`。
 - Pareto模型的性价比已经被加粗。
 - 价格-AA 关系图（横轴为对数综合价格，纵轴为 AA 指数，红点为 Pareto 前沿模型，红色虚线为 Pareto 拟合线）：
 
@@ -120,17 +120,23 @@
 
 # 用户反馈收集
 
+- GPT-6.3 Astra好评较多，复杂编码、项目重构能力明显提升。额度体验两极分化。
 - GPT-6.2 Sol价格适合日常编码和修复。有个案显示它更省额度，但完成同一任务反而更慢，设计要求也可能需要反复澄清。
 - Fable 5.2复杂遗留系统、综合分析、规划、设计和代码审查能力强。普通编码提升不明显，不一定值得额外消耗。Xhigh 到 Max 的收益被质疑。额度投诉突出。有用户采用 Fable 规划／审查，Opus 或 Sonnet 执行。
 - Opus 5.5反馈逆天，号称“全球最好用模型”，“老实干活儿的老二回来了，还当了老大”。
 - Haiku 5.5长任务、跨轮记忆都比较差，失败循环与长上下文可能吃掉价格优势。
+- Gemini 4 Neon编码、技术文档、沟通能力好评，表达自然，容易引导，性价比高。缺点是偏慢，复杂任务需要更多指导，高推理档消耗较大。
 - Gemini 4 Hydrogen编码、工具执行反馈较好。缺少修改前解释、部分图片误拒绝。
 - Grok被吐槽“只有NSFW是刚需”。
 - Kimi K3.1 Pro，复杂后端实现、原型和视觉设计反馈良好，部分用户认为接近 Opus。缺点是慢、工具使用弱、过度复杂化。订阅额度消耗投诉突出。
 - MiMo v2.6 Pro中评偏差。评价是“性价比高跑分漂亮，然而不能干活儿”。
+- GLM-5.4评价分化。有人认可编码和代码审查能力，但也有人反映推理过长、消耗大，实际调试效率甚至不如 DeepSeek 1017。
 - GLM-5.3-Flash好评，可本地部署。缺点是不知为何，坚信自己是claude。
-- DeepSeek V4.1 Flash 1017优点是速度快，编码能接受，较此前版本明显改善。但仍有幻觉问题，固执，啰里八嗦。不同供应商是否跑相同版本存疑。
+- DeepSeek V4.1 Flash 1214首发好评。相比 1017，查错能力提升，回答更简洁，多步执行效率更高。但仍有过度思考、前端设计粗糙的评价。
+- MiniMax M4网页布局、UI、3D 建模获得好评，常规编码评价不一。订阅额度消耗投诉突出，有用户因此退回 M3.1 Flash。
 - Qwen3.8-Flash-Next意外的强。但只有一个供应商。
+- Qwen4-35B-A3B本地推理速度快，量化部署方便。复杂任务容易失败，工具调用效果受框架影响，创意写作连贯性也有差评。
+- Nanbeige4.3-33B文笔、可读性好评，表达比 Qwen 清晰。缺点是慢、内存消耗大，长上下文性能下降明显，作为编码 agent 应用修改时容易出错。
 
 # 点评
 
@@ -139,5 +145,5 @@
 - MiniMax M4 以 46.7 的微弱优势反超了 Kimi K3.1 Pro ，成为开放权重模型最高分，但是价格上比之大幅下降。
 - 第二集群里，GLM终于出了新模型，但是性能上没有突破 MiniMax M4 和 Kimi K3.1 Pro 的天花板，价格上和 MiniMax M4 更没法比。
 - 第二集群目前只有微弱的分化。GLM-5.4，K3.1 Pro，MiniMax M4 形成了一个小团体，紧跟在SOTA集群后面。
-- 高性价比部分。DeepSeek V4.1 Flash 1017在经过一个月之后，已经开始泯然众人。不过目前仍然是高性价比模型的门面之作。
+- 高性价比部分。DeepSeek V4.1 Flash 1214 的综合价格为 $0.405，AA 指数为 40.6，性价比排名第一。
 - 本地部署终于有两款候选了：Nanbeige4.3-33B 与 Qwen4-35B-A3B。最近后者好评惊人。
