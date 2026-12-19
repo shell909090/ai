@@ -22,9 +22,8 @@
 | [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | 2026-11-17 | 闭 | -- | -- | V | 1.05M | -- |
 | [Claude Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) | 2026-11-09 | 闭 | -- | -- | V | 1M | -- |
 | [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5) | 2026-09-22 | 闭 | -- | -- | V | 1M | -- |
-| [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | 2026-10-07 | 闭 | -- | -- | V | 1M | -- |
 | [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) | 2026-11-18 | 闭 | -- | -- | V/A | 1M | -- |
-| [Gemini 4 Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) | 2026-11-12 | 闭 | -- | -- | V/A | 1M | -- |
+| [Gemini 4 Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) | 2026-12-18 | 闭 | -- | -- | V/A | 1M | -- |
 | [Grok 4.7](https://x.ai/news/grok-4-7) | 2026-09-21 | 闭 | -- | -- | V | 500k | -- |
 | [Kimi K3.1 Pro](https://www.kimi.ai/blog/kimi-k3-1-pro) | 2026-10-24 | 开 | 2.8T | 104B | V | 1M | [权重](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) · [GGUF](https://huggingface.co/DevQuasar/moonshotai.Kimi-K3.1-Pro-GGUF) |
 | [MiMo v2.6 Pro](https://mimo.mi.com/docs/zh-CN/news/latest/v2-6) | 2026-09-21 | 开 | 1.02T | 42B | V/A | 1M | [权重](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL) · [GGUF](https://huggingface.co/ggml-org/MiMo-V2.6-Pro-RL-GGUF) |
@@ -49,9 +48,8 @@
 | GPT-6.2 Sol | \$2 | \$10 | \$0.10 | \$2.50 | \$7.50 |
 | Claude Fable 5.2 | \$8 | \$40 | \$0.20 | \$16 | \$32 |
 | Claude Opus 5.5 | \$4 | \$20 | \$0.2 | \$8 | \$18 |
-| Claude Haiku 5.5 | \$0.30 | \$1.50 | \$0.03 | \$0.60 | \$1.65 |
 | Gemini 4 Neon | \$3 | \$15 | \$0.15 | -- | \$7.50 |
-| Gemini 4 Hydrogen | \$1.50 | \$7.50 | \$0.075 | -- | \$3.75 |
+| Gemini 4 Helium | \$1.50 | \$7.50 | \$0.075 | -- | \$3.75 |
 | Grok 4.7 | \$3 | \$9 | \$0.75 | -- | \$18.9 |
 | Kimi K3.1 Pro | \$2 | \$10 | \$0.2 | \$4 | \$11 |
 | MiMo v2.6 Pro | \$0.435 | \$0.87 | \$0.0036 | -- | \$0.594 |
@@ -76,43 +74,43 @@
 
 - **[FrontierCode 2.0](https://artificialanalysis.ai/evaluations/frontiercode-2-0)**（表头 FrontierCode 2）：132 项真实开源仓库修改任务。AA 在 v5.0.2 中采用更新的执行轨迹扫描器，并对扫描器标记的可疑结果追加 LLM 复核，重新评定所有模型的已有作答。
 - **[Terminal-Bench 4.1](https://artificialanalysis.ai/evaluations/terminalbench-4-1)**：66 项真实终端任务，衡量实现、调试、环境操作与任务完成能力。4.1 沿用 4.0 的任务和环境，更新了验收测试，并重新评定已有作答。
-- **[AutomationBench-AA](https://artificialanalysis.ai/evaluations/automationbench-aa)**（表头 AutomationBench）：657 项模拟 SaaS 工作流，衡量跨应用工具调用、业务规则执行和状态修改；触犯安全约束的任务得零分。
+- **[AutomationBench-AA 1.5](https://artificialanalysis.ai/evaluations/automationbench-aa)** 通过 100 项私有任务评估跨应用 SaaS 工作流。每题运行 3 次，按目标完成比例计分，违反安全约束或运行出错计零分。
 - **[HLE-Diamond](https://artificialanalysis.ai/evaluations/hle-diamond)**：1000 道高难问题，知识与推理各 500 题，包含图像题，不允许工具；采用总分，不混用旧版纯文本 HLE 或仅 Reasoning 子分。
-- **[CritPt v2（Hard Subset）](https://artificialanalysis.ai/evaluations/critpt-v2)**（表头 CritPt v2 Hard）：允许离线代码执行的研究级物理难题；采用指数使用的 40 题困难子集，不混用 70 题全集或原版 CritPt。
-- **[AA 指数 v5.0.2](https://artificialanalysis.ai/methodology/intelligence-benchmarking)**：九项评测加权得出的综合指标，覆盖知识工作、编码、科学及通用能力。上面五项是其中一部分。
+- **[FrontierPhysics](https://artificialanalysis.ai/methodology/intelligence-benchmarking#frontierphysics)** 取代 CritPt v2 困难子集。AA 选用 54 项物理研究任务，每题运行 3 次，评估文献检索、模拟分析及研究报告质量。表中采用 Score。
+- **[AA 指数 v5.1](https://artificialanalysis.ai/methodology/intelligence-benchmarking)** 由九项评测加权得出，知识工作、编码、科学及通用能力各占 25%。上面五项是其中一部分。
 
 # Benchmark 数据
 
-| 模型 | FrontierCode 2 | Terminal-Bench 4.1 | AutomationBench | HLE-Diamond | CritPt v2 Hard | AA指数 v5.0.2 | 性价比 |
+| 模型 | FrontierCode 2 | Terminal-Bench 4.1 | AutomationBench 1.5 | HLE-Diamond | FrontierPhysics | AA指数 v5.1 | 性价比 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 48.4% | 66.2% | 76.2% | 73.9% | 72.0% | 64.0 | **82.7%** |
-| [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 44.4% | 60.1% | 71.3% | 64.0% | 62.5% | 57.3 | 87.5% |
-| [Claude Fable 5.2 (with fallback)](https://artificialanalysis.ai/models/claude-fable-5-2) | 48.8% | 61.6% | 76.4% | 80.2% | 76.5% | 64.8 | **83.2%** |
-| [Claude Opus 5.5 (with fallback)](https://artificialanalysis.ai/models/claude-opus-5-5) | 46.9% | 59.1% | 69.5% | 67.9% | 68.0% | 59.1 | 81.0% |
-| [Claude Haiku 5.5](https://artificialanalysis.ai/models/claude-haiku-5-5) | 34.9% | 33.3% | 35.4% | 29.6% | 43.5% | 36.5 | 69.4% |
-| [Gemini 4 Neon](https://artificialanalysis.ai/models/gemini-4-neon) | 44.4% | 65.2% | 79.3% | 71.3% | 60.5% | 61.5 | **93.9%** |
-| [Gemini 4 Hydrogen](https://artificialanalysis.ai/models/gemini-4-hydrogen) | 39.0% | 55.1% | 76.1% | 58.8% | 66.0% | 54.1 | **90.8%** |
-| [Grok 4.7](https://artificialanalysis.ai/models/grok-4-7) | 28.9% | 24.2% | 65.6% | 23.2% | 33.5% | 35.4 | 48.2% |
-| [Kimi K3.1 Pro](https://artificialanalysis.ai/models/kimi-k3-1-pro) | 25.5% | 68.2% | 73.3% | 37.3% | 49.5% | 46.6 | 67.7% |
-| [MiMo v2.6 Pro](https://artificialanalysis.ai/models/mimo-v2-6-pro) | 24.0% | 35.4% | 58.6% | 15.2% | 34.0% | 29.9 | 68.2% |
-| [GLM-5.4](https://artificialanalysis.ai/models/glm-5-4) | 28.2% | 46.5% | 69.4% | 36.9% | 52.0% | 41.7 | 64.2% |
-| [GLM-5.3-Flash](https://artificialanalysis.ai/models/glm-5-3-flash) | 17.2% | 32.8% | 60.4% | 18.2% | 24.5% | 27.7 | 59.7% |
-| [DeepSeek V4.1 Flash 1214](https://artificialanalysis.ai/models/deepseek-v4-1-flash) | 28.4% | 53.0% | 73.4% | 33.1% | 42.0% | 40.6 | **100.0%** |
-| [MiniMax M4](https://artificialanalysis.ai/models/minimax-m4) | 32.9% | 56.1% | 70.6% | 43.7% | 49.0% | 46.7 | **85.4%** |
-| [Qwen3.8-Flash-Next](https://artificialanalysis.ai/models/qwen3-8-flash-next) | 27.1% | 24.2% | 55.9% | 16.3% | 24.5% | 28.5 | 66.8% |
-| [Qwen4-35B-A3B](https://artificialanalysis.ai/models/qwen4-35b-a3b) | 16.1% | 21.2% | 57.9% | 11.1% | 13.5% | 24.7 | **66.2%** |
-| [Nanbeige4.3-33B](https://artificialanalysis.ai/models/nanbeige4-3-33b) | 10.7% | 29.3% | 53.1% | 6.9% | 15.5% | 20.4 | -- |
+| [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 48.4% | 66.2% | 82.4% | 73.9% | 35.2% | 61.5 | **84.5%** |
+| [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 44.4% | 60.1% | 68.9% | 64.0% | 21.8% | 53.8 | 87.5% |
+| [Claude Fable 5.2 (with fallback)](https://artificialanalysis.ai/models/claude-fable-5-2) | 48.8% | 61.6% | 81.3% | 80.2% | 32.9% | 61.6 | **84.1%** |
+| [Claude Opus 5.5 (with fallback)](https://artificialanalysis.ai/models/claude-opus-5-5) | 46.9% | 59.1% | 64.7% | 67.9% | 23.9% | 55.1 | 80.3% |
+| [Gemini 4 Neon](https://artificialanalysis.ai/models/gemini-4-neon) | 44.4% | 65.2% | 89.3% | 71.3% | 24.6% | 59.1 | **96.2%** |
+| [Gemini 4 Helium](https://artificialanalysis.ai/models/gemini-helium) | 40.2% | 61.6% | 85.2% | 64.7% | 20.1% | 54.8 | **98.2%** |
+| [Grok 4.7](https://artificialanalysis.ai/models/grok-4-7) | 28.9% | 24.2% | 68.7% | 23.2% | 5.7% | 34.0 | 49.3% |
+| [Kimi K3.1 Pro](https://artificialanalysis.ai/models/kimi-k3-1-pro) | 25.5% | 68.2% | 73.2% | 37.3% | 5.0% | 43.1 | 66.7% |
+| [MiMo v2.6 Pro](https://artificialanalysis.ai/models/mimo-v2-6-pro) | 24.0% | 35.4% | 56.2% | 15.2% | 1.9% | 27.4 | 67.1% |
+| [GLM-5.4](https://artificialanalysis.ai/models/glm-5-4) | 28.2% | 46.5% | 57.6% | 36.9% | 2.2% | 37.2 | 61.0% |
+| [GLM-5.3-Flash](https://artificialanalysis.ai/models/glm-5-3-flash) | 17.2% | 32.8% | 54.0% | 18.2% | 1.5% | 25.9 | 59.9% |
+| [DeepSeek V4.1 Flash 1214](https://artificialanalysis.ai/models/deepseek-v4-1-flash) | 28.4% | 53.0% | 75.8% | 33.1% | 3.1% | 37.7 | **100.0%** |
+| [MiniMax M4](https://artificialanalysis.ai/models/minimax-m4) | 32.9% | 56.1% | 71.4% | 43.7% | 4.6% | 42.7 | **83.5%** |
+| [Qwen3.8-Flash-Next](https://artificialanalysis.ai/models/qwen3-8-flash-next) | 27.1% | 24.2% | 54.8% | 16.3% | -- | -- | -- |
+| [Qwen4-35B-A3B](https://artificialanalysis.ai/models/qwen4-35b-a3b) | 16.1% | 21.2% | 49.1% | 11.1% | 2.0% | 23.9 | **69.1%** |
+| [Nanbeige4.3-33B](https://artificialanalysis.ai/models/nanbeige4-3-33b) | 10.7% | 29.3% | -- | 6.9% | -- | -- | -- |
 
 
-- 数据核查日期：2026-12-05。AA 指数版本：v5.0.2。AA 指数保留一位小数。
+- 数据核查日期：2026-12-19。AA 指数版本：v5.1。AA 指数保留一位小数。
 - 数据优先采用AA独立评测，其次采用官方模型卡/报告。两者均不存在时，参考采信第三方评价或官方估计值。
 - 表中成绩使用对应的最高推理档位；Claude Fable 5.2、Opus 5.5 的 AA 评测启用了默认 fallback，因此单独标注。
+- Qwen3.8-Flash-Next 和 Nanbeige4.3-33B 暂无新版总分，不参与性价比拟合和绘图。
 
 ## 性价比
 
 - 性价比使用上文 API 价格区块的综合价格与本区块的 AA 指数计算。
 - 性价比从当前表中选出“相同或更低综合价格下不存在更高 AA 指数模型”的全部 Pareto 前沿模型，拟合得到性价比预测线。然后计算每个模型的 AA 指数相对预测指数的百分比，再对总体归一化。归一化采用所有模型性价比乘以当前模型集合中最高原始性价比的倒数，使最高分恰为 100%，其余分数均落在 0–100% 区间。性价比是当前模型集合内的相对比较，模型或价格变化后需要重新筛选 Pareto 前沿并整体重算。
-- 当前拟合得到的性价比预测线为 `预期 AA 指数 = 41.6952 + 7.3676 × ln(综合价格)`（R² = 0.898）。归一化为 `实际 AA 指数 / 预期 AA 指数 × 86.2952%`。
+- 当前拟合得到的性价比预测线为 `预期 AA 指数 = 39.7681 + 7.1838 × ln(综合价格)`（R² = 0.888）。归一化为 `实际 AA 指数 / 预期 AA 指数 × 88.2625%`。
 - Pareto模型的性价比已经被加粗。
 - 价格-AA 关系图（横轴为对数综合价格，纵轴为 AA 指数，红点为 Pareto 前沿模型，红色虚线为 Pareto 拟合线）：
 
@@ -124,9 +122,7 @@
 - GPT-6.2 Sol价格适合日常编码和修复。有个案显示它更省额度，但完成同一任务反而更慢，设计要求也可能需要反复澄清。
 - Fable 5.2复杂遗留系统、综合分析、规划、设计和代码审查能力强。普通编码提升不明显，不一定值得额外消耗。Xhigh 到 Max 的收益被质疑。额度投诉突出。有用户采用 Fable 规划／审查，Opus 或 Sonnet 执行。
 - Opus 5.5反馈逆天，号称“全球最好用模型”，“老实干活儿的老二回来了，还当了老大”。
-- Haiku 5.5长任务、跨轮记忆都比较差，失败循环与长上下文可能吃掉价格优势。
 - Gemini 4 Neon编码、技术文档、沟通能力好评，表达自然，容易引导，性价比高。缺点是偏慢，复杂任务需要更多指导，高推理档消耗较大。
-- Gemini 4 Hydrogen编码、工具执行反馈较好。缺少修改前解释、部分图片误拒绝。
 - Grok被吐槽“只有NSFW是刚需”。
 - Kimi K3.1 Pro，复杂后端实现、原型和视觉设计反馈良好，部分用户认为接近 Opus。缺点是慢、工具使用弱、过度复杂化。订阅额度消耗投诉突出。
 - MiMo v2.6 Pro中评偏差。评价是“性价比高跑分漂亮，然而不能干活儿”。
@@ -141,9 +137,9 @@
 # 点评
 
 - 评测升级到5之后，很多模型评分就大幅降低了。
-- 最强阵营里，Opus 5.5的领先位置被大幅降低，又恢复了御三家混战的格局。Claude是最强的，Gemini是性价比最高的。
-- MiniMax M4 以 46.7 的微弱优势反超了 Kimi K3.1 Pro ，成为开放权重模型最高分，但是价格上比之大幅下降。
+- 最强阵营里，Claude Fable 5.2 略高于 GPT-6.3 Astra。闭源模型中 Gemini 4 Helium 性价比最高。
+- Kimi K3.1 Pro 略高于 MiniMax M4，但 M4 的综合价格更低。
 - 第二集群里，GLM终于出了新模型，但是性能上没有突破 MiniMax M4 和 Kimi K3.1 Pro 的天花板，价格上和 MiniMax M4 更没法比。
 - 第二集群目前只有微弱的分化。GLM-5.4，K3.1 Pro，MiniMax M4 形成了一个小团体，紧跟在SOTA集群后面。
-- 高性价比部分。DeepSeek V4.1 Flash 1214 的综合价格为 $0.405，AA 指数为 40.6，性价比排名第一。
+- 高性价比部分。DeepSeek V4.1 Flash 1214 的综合价格为 $0.405，AA 指数为 37.7，性价比排名第一。
 - 本地部署终于有两款候选了：Nanbeige4.3-33B 与 Qwen4-35B-A3B。最近后者好评惊人。
