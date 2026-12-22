@@ -14,26 +14,30 @@ permissions:
 jobs:
   python:
     name: Python tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: little-agent
-    strategy:
-      matrix:
-        python-version: ["3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install verified Python
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/install-tool.sh" python
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: ${{ matrix.python-version }}
+          version: "0.14.0"
+          checksum: "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+          require-checksums: true
 
-      - uses: actions/setup-node@v4
+      - name: Install verified Node.js
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/install-tool.sh" node
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          node-version: "24"
-          cache: "npm"
-          cache-dependency-path: little-agent/frontend/package-lock.json
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('little-agent/frontend/package-lock.json') }}
 
       - name: Install dependencies
         run: make dev
@@ -46,18 +50,20 @@ jobs:
 
   typescript:
     name: TypeScript tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: little-agent/frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v4
+      - name: Install verified Node.js
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/install-tool.sh" node
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          node-version: "24"
-          cache: "npm"
-          cache-dependency-path: little-agent/frontend/package-lock.json
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('little-agent/frontend/package-lock.json') }}
 
       - name: Install dependencies
         run: npm ci
@@ -70,24 +76,31 @@ jobs:
 
   package:
     name: Build & package
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [python, typescript]
     defaults:
       run:
         working-directory: little-agent
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install verified Python
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/install-tool.sh" python
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: "3.12"
+          version: "0.14.0"
+          checksum: "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+          require-checksums: true
 
-      - uses: actions/setup-node@v4
+      - name: Install verified Node.js
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/install-tool.sh" node
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          node-version: "24"
-          cache: "npm"
-          cache-dependency-path: little-agent/frontend/package-lock.json
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('little-agent/frontend/package-lock.json') }}
 
       - name: Install Python dependencies
         run: uv sync
