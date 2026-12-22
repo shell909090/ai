@@ -13,7 +13,7 @@ data = {
     "GPT-6.3 Astra": (30, 61.5),
     "GPT-6.2 Sol": (7.5, 53.8),
     "Claude Fable 5.2": (32, 61.6),
-    "Claude Opus 5.5": (18, 55.1),
+    "Claude Opus 5.6": (18, 64.8),
     "Gemini 4 Neon": (7.5, 59.1),
     "Gemini 4 Helium": (3.75, 54.8),
     "Grok 4.7": (18.9, 34.0),
@@ -86,6 +86,7 @@ ax.scatter(price[pareto], aa[pareto], s=[25 if models[i] in label_positions else
 # 其余标注自动避让散点、图例和固定标注。
 texts = [
     ax.annotate(m, (price[i], aa[i]), fontsize=8.5,
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.5),
                 color="crimson" if i in pareto else "dimgray")
     for i, m in enumerate(models) if m not in label_positions
 ]

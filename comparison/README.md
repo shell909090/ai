@@ -2,7 +2,7 @@
 
 数据收纳几类模型：
 
-1. 闭源最强大模型。两个：GPT-6.3 Astra、Claude Fable 5.2。
+1. 闭源最强大模型。两个：GPT-6.3 Astra、Claude Opus 5.6。
 2. 开源最强大模型。两个：Kimi K3.1 Pro和MiniMax M4。
 3. 个人低成本独立部署。Qwen4-35B-A3B和Nanbeige4.3-33B。
 4. 公司可离线部署。两个：GLM-5.3-Flash和Qwen3.8-Flash-Next。
@@ -21,7 +21,7 @@
 | [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) | 2026-12-11 | 闭 | -- | -- | V/A | 1.05M | -- |
 | [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | 2026-11-17 | 闭 | -- | -- | V | 1.05M | -- |
 | [Claude Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) | 2026-11-09 | 闭 | -- | -- | V | 1M | -- |
-| [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5) | 2026-09-22 | 闭 | -- | -- | V | 1M | -- |
+| [Claude Opus 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) | 2026-12-21 | 闭 | -- | -- | V | 1M | -- |
 | [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) | 2026-11-18 | 闭 | -- | -- | V/A | 1M | -- |
 | [Gemini 4 Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) | 2026-12-18 | 闭 | -- | -- | V/A | 1M | -- |
 | [Grok 4.7](https://x.ai/news/grok-4-7) | 2026-09-21 | 闭 | -- | -- | V | 500k | -- |
@@ -47,7 +47,7 @@
 | GPT-6.3 Astra | \$8 | \$40 | \$0.40 | \$10 | \$30 |
 | GPT-6.2 Sol | \$2 | \$10 | \$0.10 | \$2.50 | \$7.50 |
 | Claude Fable 5.2 | \$8 | \$40 | \$0.20 | \$16 | \$32 |
-| Claude Opus 5.5 | \$4 | \$20 | \$0.2 | \$8 | \$18 |
+| Claude Opus 5.6 | \$4 | \$20 | \$0.2 | \$8 | \$18 |
 | Gemini 4 Neon | \$3 | \$15 | \$0.15 | -- | \$7.50 |
 | Gemini 4 Helium | \$1.50 | \$7.50 | \$0.075 | -- | \$3.75 |
 | Grok 4.7 | \$3 | \$9 | \$0.75 | -- | \$18.9 |
@@ -83,34 +83,34 @@
 
 | 模型 | FrontierCode 2 | Terminal-Bench 4.1 | AutomationBench 1.5 | HLE-Diamond | FrontierPhysics | AA指数 v5.1 | 性价比 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 48.4% | 66.2% | 82.4% | 73.9% | 35.2% | 61.5 | **84.5%** |
-| [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 44.4% | 60.1% | 68.9% | 64.0% | 21.8% | 53.8 | 87.5% |
-| [Claude Fable 5.2 (with fallback)](https://artificialanalysis.ai/models/claude-fable-5-2) | 48.8% | 61.6% | 81.3% | 80.2% | 32.9% | 61.6 | **84.1%** |
-| [Claude Opus 5.5 (with fallback)](https://artificialanalysis.ai/models/claude-opus-5-5) | 46.9% | 59.1% | 64.7% | 67.9% | 23.9% | 55.1 | 80.3% |
-| [Gemini 4 Neon](https://artificialanalysis.ai/models/gemini-4-neon) | 44.4% | 65.2% | 89.3% | 71.3% | 24.6% | 59.1 | **96.2%** |
-| [Gemini 4 Helium](https://artificialanalysis.ai/models/gemini-helium) | 40.2% | 61.6% | 85.2% | 64.7% | 20.1% | 54.8 | **98.2%** |
-| [Grok 4.7](https://artificialanalysis.ai/models/grok-4-7) | 28.9% | 24.2% | 68.7% | 23.2% | 5.7% | 34.0 | 49.3% |
-| [Kimi K3.1 Pro](https://artificialanalysis.ai/models/kimi-k3-1-pro) | 25.5% | 68.2% | 73.2% | 37.3% | 5.0% | 43.1 | 66.7% |
-| [MiMo v2.6 Pro](https://artificialanalysis.ai/models/mimo-v2-6-pro) | 24.0% | 35.4% | 56.2% | 15.2% | 1.9% | 27.4 | 67.1% |
-| [GLM-5.4](https://artificialanalysis.ai/models/glm-5-4) | 28.2% | 46.5% | 57.6% | 36.9% | 2.2% | 37.2 | 61.0% |
-| [GLM-5.3-Flash](https://artificialanalysis.ai/models/glm-5-3-flash) | 17.2% | 32.8% | 54.0% | 18.2% | 1.5% | 25.9 | 59.9% |
+| [GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) | 48.4% | 66.2% | 82.4% | 73.9% | 35.2% | 61.5 | 73.7% |
+| [GPT-6.2 Sol](https://artificialanalysis.ai/models/gpt-6-2-sol) | 44.4% | 60.1% | 68.9% | 64.0% | 21.8% | 53.8 | 78.3% |
+| [Claude Fable 5.2 (with fallback)](https://artificialanalysis.ai/models/claude-fable-5-2) | 48.8% | 61.6% | 81.3% | 80.2% | 32.9% | 61.6 | 73.2% |
+| [Claude Opus 5.6 (with fallback)](https://artificialanalysis.ai/models/claude-opus-5-6) | 50.9% | 73.2% | 91.8% | 75.9% | 34.4% | 64.8 | **83.0%** |
+| [Gemini 4 Neon](https://artificialanalysis.ai/models/gemini-4-neon) | 44.4% | 65.2% | 89.3% | 71.3% | 24.6% | 59.1 | **86.0%** |
+| [Gemini 4 Helium](https://artificialanalysis.ai/models/gemini-helium) | 40.2% | 61.6% | 85.2% | 64.7% | 20.1% | 54.8 | **89.3%** |
+| [Grok 4.7](https://artificialanalysis.ai/models/grok-4-7) | 28.9% | 24.2% | 68.7% | 23.2% | 5.7% | 34.0 | 43.3% |
+| [Kimi K3.1 Pro](https://artificialanalysis.ai/models/kimi-k3-1-pro) | 25.5% | 68.2% | 73.2% | 37.3% | 5.0% | 43.1 | 59.2% |
+| [MiMo v2.6 Pro](https://artificialanalysis.ai/models/mimo-v2-6-pro) | 24.0% | 35.4% | 56.2% | 15.2% | 1.9% | 27.4 | 65.6% |
+| [GLM-5.4](https://artificialanalysis.ai/models/glm-5-4) | 28.2% | 46.5% | 57.6% | 36.9% | 2.2% | 37.2 | 54.7% |
+| [GLM-5.3-Flash](https://artificialanalysis.ai/models/glm-5-3-flash) | 17.2% | 32.8% | 54.0% | 18.2% | 1.5% | 25.9 | 57.6% |
 | [DeepSeek V4.1 Flash 1214](https://artificialanalysis.ai/models/deepseek-v4-1-flash) | 28.4% | 53.0% | 75.8% | 33.1% | 3.1% | 37.7 | **100.0%** |
-| [MiniMax M4](https://artificialanalysis.ai/models/minimax-m4) | 32.9% | 56.1% | 71.4% | 43.7% | 4.6% | 42.7 | **83.5%** |
+| [MiniMax M4](https://artificialanalysis.ai/models/minimax-m4) | 32.9% | 56.1% | 71.4% | 43.7% | 4.6% | 42.7 | **77.3%** |
 | [Qwen3.8-Flash-Next](https://artificialanalysis.ai/models/qwen3-8-flash-next) | 27.1% | 24.2% | 54.8% | 16.3% | -- | -- | -- |
-| [Qwen4-35B-A3B](https://artificialanalysis.ai/models/qwen4-35b-a3b) | 16.1% | 21.2% | 49.1% | 11.1% | 2.0% | 23.9 | **69.1%** |
+| [Qwen4-35B-A3B](https://artificialanalysis.ai/models/qwen4-35b-a3b) | 16.1% | 21.2% | 49.1% | 11.1% | 2.0% | 23.9 | **71.1%** |
 | [Nanbeige4.3-33B](https://artificialanalysis.ai/models/nanbeige4-3-33b) | 10.7% | 29.3% | -- | 6.9% | -- | -- | -- |
 
 
 - 数据核查日期：2026-12-19。AA 指数版本：v5.1。AA 指数保留一位小数。
 - 数据优先采用AA独立评测，其次采用官方模型卡/报告。两者均不存在时，参考采信第三方评价或官方估计值。
-- 表中成绩使用对应的最高推理档位；Claude Fable 5.2、Opus 5.5 的 AA 评测启用了默认 fallback，因此单独标注。
+- 表中成绩使用对应的最高推理档位；Claude Fable 5.2 和 Opus 5.6 的 AA 评测启用了默认 fallback，因此单独标注。
 - Qwen3.8-Flash-Next 和 Nanbeige4.3-33B 暂无新版总分，不参与性价比拟合和绘图。
 
 ## 性价比
 
 - 性价比使用上文 API 价格区块的综合价格与本区块的 AA 指数计算。
 - 性价比从当前表中选出“相同或更低综合价格下不存在更高 AA 指数模型”的全部 Pareto 前沿模型，拟合得到性价比预测线。然后计算每个模型的 AA 指数相对预测指数的百分比，再对总体归一化。归一化采用所有模型性价比乘以当前模型集合中最高原始性价比的倒数，使最高分恰为 100%，其余分数均落在 0–100% 区间。性价比是当前模型集合内的相对比较，模型或价格变化后需要重新筛选 Pareto 前沿并整体重算。
-- 当前拟合得到的性价比预测线为 `预期 AA 指数 = 39.7681 + 7.1838 × ln(综合价格)`（R² = 0.888）。归一化为 `实际 AA 指数 / 预期 AA 指数 × 88.2625%`。
+- 当前拟合得到的性价比预测线为 `预期 AA 指数 = 40.0021 + 8.9885 × ln(综合价格)`（R² = 0.930）。归一化为 `实际 AA 指数 / 预期 AA 指数 × 84.5559%`。
 - Pareto模型的性价比已经被加粗。
 - 价格-AA 关系图（横轴为对数综合价格，纵轴为 AA 指数，红点为 Pareto 前沿模型，红色虚线为 Pareto 拟合线）：
 
@@ -121,7 +121,6 @@
 - GPT-6.3 Astra好评较多，复杂编码、项目重构能力明显提升。额度体验两极分化。
 - GPT-6.2 Sol价格适合日常编码和修复。有个案显示它更省额度，但完成同一任务反而更慢，设计要求也可能需要反复澄清。
 - Fable 5.2复杂遗留系统、综合分析、规划、设计和代码审查能力强。普通编码提升不明显，不一定值得额外消耗。Xhigh 到 Max 的收益被质疑。额度投诉突出。有用户采用 Fable 规划／审查，Opus 或 Sonnet 执行。
-- Opus 5.5反馈逆天，号称“全球最好用模型”，“老实干活儿的老二回来了，还当了老大”。
 - Gemini 4 Neon编码、技术文档、沟通能力好评，表达自然，容易引导，性价比高。缺点是偏慢，复杂任务需要更多指导，高推理档消耗较大。
 - Grok被吐槽“只有NSFW是刚需”。
 - Kimi K3.1 Pro，复杂后端实现、原型和视觉设计反馈良好，部分用户认为接近 Opus。缺点是慢、工具使用弱、过度复杂化。订阅额度消耗投诉突出。
@@ -137,7 +136,8 @@
 # 点评
 
 - 评测升级到5之后，很多模型评分就大幅降低了。
-- 最强阵营里，Claude Fable 5.2 略高于 GPT-6.3 Astra。闭源模型中 Gemini 4 Helium 性价比最高。
+- 最强阵营里，Claude Opus 5.6大幅提升性能，又回到第一。这次压力给到GPT-6.3 Astra。闭源模型中 Gemini 4 Helium 性价比最高。
+- Claude Opus 5.6 的 AA 指数为 64.8，领先 Claude Fable 5.2 的 61.6 和 GPT-6.3 Astra 的 61.5。闭源模型中 Gemini 4 Helium 性价比最高。
 - Kimi K3.1 Pro 略高于 MiniMax M4，但 M4 的综合价格更低。
 - 第二集群里，GLM终于出了新模型，但是性能上没有突破 MiniMax M4 和 Kimi K3.1 Pro 的天花板，价格上和 MiniMax M4 更没法比。
 - 第二集群目前只有微弱的分化。GLM-5.4，K3.1 Pro，MiniMax M4 形成了一个小团体，紧跟在SOTA集群后面。
