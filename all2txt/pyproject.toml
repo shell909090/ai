@@ -40,6 +40,7 @@ testpaths = ["tests"]
 addopts = "--cov=all2txt --cov-report=term-missing --cov-fail-under=75"
 
 [tool.uv]
-# unstructured caps filelock below 4; override for CVE-2026-112940.
-# Remove when upstream relaxes its constraint to allow fixed filelock releases.
-override-dependencies = ["filelock>=4.3.2,<5"]
+exclude-newer = "3 days"
+# unstructured 0.27.39 caps pypdf below the fix for CVE-2026-150312.
+# Remove once all PDF dependencies allow the patched major version.
+override-dependencies = ["pypdf>=7.2.0,<8"]
