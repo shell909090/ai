@@ -7,30 +7,30 @@ fm.fontManager.addfont("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
 plt.rcParams["font.family"] = ["Noto Sans CJK SC", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-# 模型: (综合价格 $/M tokens, AA Intelligence Index v5.1 分数)
+# 模型: (综合价格 $/M tokens, AA Intelligence Index v5.1.1 分数)
 # 价格口径：64K/256K prompt 各 50%，缓存保留 30 分钟（见 README）。
 data = {
     "GPT-6.3 Astra": (30, 61.5),
     "GPT-6.2 Sol": (7.5, 53.8),
-    "Claude Fable 5.2": (32, 61.6),
-    "Claude Opus 5.6": (18, 64.8),
-    "Gemini 4 Neon": (7.5, 59.1),
-    "Gemini 4 Helium": (3.75, 54.8),
-    "Grok 4.7": (18.9, 34.0),
+    "Claude Fable 5.2": (32, 61.9),
+    "Claude Opus 5.6": (18, 65.2),
+    "Gemini 4 Neon": (7.5, 59.4),
+    "Gemini 4 Helium": (3.75, 55.3),
+    "Grok 4.7": (18.9, 34.4),
     "GLM-5.4": (7.04, 37.2),
-    "MiniMax M4": (2.11, 42.7),
-    "Kimi K3.1 Pro": (11, 43.1),
-    "MiMo v2.6 Pro": (0.594, 27.4),
+    "MiniMax M4": (2.11, 43.4),
+    "Kimi K3.1 Pro": (11, 43.2),
+    "MiMo v2.6 Pro": (0.594, 27.5),
     "GLM-5.3-Flash": (0.8, 25.9),
-    "DeepSeek V4.1 Flash 1214": (0.405, 37.7),
+    "DeepSeek V4.1 Flash 1214": (0.405, 39.6),
     "Qwen3.8-Flash-Next": (0.517, None),
-    "Qwen4-35B-A3B": (0.276, 23.9),
+    "Qwen4-35B-A3B": (0.276, 24.0),
     "Nanbeige4.3-33B": (None, None),
 }
 
 missing = [model for model, (cost, score) in data.items() if cost is None or score is None]
 if missing:
-    print("缺少标准综合价格或 AA v5.1 指数，不参与拟合与绘图:", missing)
+    print("缺少标准综合价格或 AA v5.1.1 指数，不参与拟合与绘图:", missing)
 models = [model for model in data if model not in missing]
 price = np.array([data[m][0] for m in models])
 aa = np.array([data[m][1] for m in models], dtype=float)
@@ -102,8 +102,8 @@ for model, (offset, alignment) in label_positions.items():
                             zorder=5)
         fixed_labels.append(label)
 ax.set_xlabel("综合价格 ($ / M tokens，对数轴)")
-ax.set_ylabel("AA 指数（v5.1）")
-ax.set_title("模型性价比：AA 指数 v5.1 vs 综合价格")
+ax.set_ylabel("AA 指数（v5.1.1）")
+ax.set_title("模型性价比：AA 指数 v5.1.1 vs 综合价格")
 ax.grid(True, which="both", alpha=0.25)
 leg = ax.legend(loc="upper left", fontsize=9)
 leg.set_zorder(10)
